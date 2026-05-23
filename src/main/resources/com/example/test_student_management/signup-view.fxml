@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="14"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.test_student_management.controller.SignupController"
+      style="-fx-background-color: #1a1a2e; -fx-padding: 60;">
+
+    <Label text="Create Account"
+           style="-fx-text-fill: #e0e0e0; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="6" maxWidth="320">
+        <Label text="Username" style="-fx-text-fill: #ccc;"/>
+        <TextField fx:id="usernameField" promptText="Choose a username"
+                   style="-fx-background-color: #16213e; -fx-text-fill: white;
+                          -fx-border-color: #0f3460; -fx-border-radius: 4;
+                          -fx-background-radius: 4; -fx-padding: 8;"/>
+    </VBox>
+
+    <VBox spacing="6" maxWidth="320">
+        <Label text="Password" style="-fx-text-fill: #ccc;"/>
+        <PasswordField fx:id="passwordField" promptText="Choose a password"
+                       style="-fx-background-color: #16213e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 4;
+                              -fx-background-radius: 4; -fx-padding: 8;"/>
+    </VBox>
+
+    <VBox spacing="6" maxWidth="320">
+        <Label text="Confirm Password" style="-fx-text-fill: #ccc;"/>
+        <PasswordField fx:id="confirmPasswordField" promptText="Repeat your password"
+                       style="-fx-background-color: #16213e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 4;
+                              -fx-background-radius: 4; -fx-padding: 8;"/>
+    </VBox>
+
+    <Label fx:id="messageLabel" text=""
+           style="-fx-font-size: 12px; -fx-text-fill: #e94560;"/>
+
+    <Button text="Sign Up" onAction="#handleSignup" defaultButton="true"
+            style="-fx-background-color: #0f3460; -fx-text-fill: white;
+                   -fx-font-size: 14px; -fx-padding: 10 40; -fx-cursor: hand;
+                   -fx-border-radius: 4; -fx-background-radius: 4;"
+            maxWidth="320"/>
+
+    <Hyperlink text="← Back to Login" onAction="#goToLogin"
+               style="-fx-text-fill: #888; -fx-border-color: transparent;"/>
+</VBox>
