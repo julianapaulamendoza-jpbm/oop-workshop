@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.test_student_management.controller.StudentController"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- ── TOP BAR ────────────────────────────────────────── -->
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT"
+              style="-fx-background-color: #16213e; -fx-padding: 12 20;">
+            <Label text="Student Management System"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white;
+                           -fx-cursor: hand; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+        </HBox>
+    </top>
+
+    <!-- ── TABS ───────────────────────────────────────────── -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-background-color: #1a1a2e; -fx-tab-min-width: 140;">
+
+            <!-- ═══ STUDENTS TAB ═══ -->
+            <Tab text="Students">
+                <VBox spacing="10" style="-fx-padding: 16;">
+
+                    <!-- Search + Add -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchField" promptText="Search by name or student number…"
+                                   style="-fx-background-color: #16213e; -fx-text-fill: white;
+                                          -fx-border-color: #0f3460; -fx-border-radius: 4;
+                                          -fx-background-radius: 4; -fx-padding: 7;"
+                                   HBox.hgrow="ALWAYS" onKeyReleased="#handleSearch"/>
+                        <Button text="+ Add Student" onAction="#openAddStudentDialog"
+                                style="-fx-background-color: #0f3460; -fx-text-fill: white;
+                                       -fx-cursor: hand; -fx-border-radius: 4;
+                                       -fx-background-radius: 4; -fx-padding: 8 16;"/>
+                    </HBox>
+
+                    <!-- Table -->
+                    <TableView fx:id="studentTable" VBox.vgrow="ALWAYS"
+                               style="-fx-background-color: #16213e; -fx-text-fill: white;">
+                        <columns>
+                            <TableColumn fx:id="colStudentNumber" text="Student No." prefWidth="120"/>
+                            <TableColumn fx:id="colFirstName"     text="First Name"  prefWidth="130"/>
+                            <TableColumn fx:id="colLastName"      text="Last Name"   prefWidth="130"/>
+                            <TableColumn fx:id="colCourse"        text="Course"      prefWidth="100"/>
+                            <TableColumn fx:id="colYearLevel"     text="Year"        prefWidth="60"/>
+                            <TableColumn fx:id="colEmail"         text="Email"       prefWidth="200"/>
+                            <TableColumn fx:id="colPhone"         text="Phone"       prefWidth="130"/>
+                            <TableColumn fx:id="colActions"       text="Actions"     prefWidth="160"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No students found." style="-fx-text-fill: #888;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- ═══ LOST & FOUND TAB ═══ -->
+            <Tab text="Lost &amp; Found">
+                <VBox spacing="10" style="-fx-padding: 16;">
+
+                    <!-- Filter + Add -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ComboBox fx:id="statusFilter" promptText="Filter by status"
+                                  onAction="#handleStatusFilter"
+                                  style="-fx-background-color: #16213e; -fx-text-fill: white;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="+ Report Item" onAction="#openAddItemDialog"
+                                style="-fx-background-color: #0f3460; -fx-text-fill: white;
+                                       -fx-cursor: hand; -fx-border-radius: 4;
+                                       -fx-background-radius: 4; -fx-padding: 8 16;"/>
+                    </HBox>
+
+                    <!-- Table -->
+                    <TableView fx:id="lostFoundTable" VBox.vgrow="ALWAYS"
+                               style="-fx-background-color: #16213e;">
+                        <columns>
+                            <TableColumn fx:id="lfColId"          text="ID"          prefWidth="50"/>
+                            <TableColumn fx:id="lfColItemName"    text="Item"        prefWidth="180"/>
+                            <TableColumn fx:id="lfColCategory"    text="Category"    prefWidth="110"/>
+                            <TableColumn fx:id="lfColStatus"      text="Status"      prefWidth="90"/>
+                            <TableColumn fx:id="lfColLocation"    text="Location"    prefWidth="180"/>
+                            <TableColumn fx:id="lfColReportedBy"  text="Reported By" prefWidth="110"/>
+                            <TableColumn fx:id="lfColReportedAt"  text="Date"        prefWidth="150"/>
+                            <TableColumn fx:id="lfColActions"     text="Actions"     prefWidth="180"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No items found." style="-fx-text-fill: #888;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>
